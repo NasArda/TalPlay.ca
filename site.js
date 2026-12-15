@@ -21,6 +21,7 @@
   // Scroll reveal
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = document.querySelectorAll(".reveal");
+  window.revealReady = true;
   if (reduce || !("IntersectionObserver" in window)) {
     items.forEach(function(el) { el.classList.add("in"); });
     return;
@@ -32,8 +33,13 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: .14 });
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
   items.forEach(function(el) { observer.observe(el); });
+  // If the browser never reports what is on screen, show everything rather than leave it hidden.
+  setTimeout(function() {
+    if (document.querySelector(".reveal.in")) return;
+    items.forEach(function(el) { el.classList.add("in"); });
+  }, 4000);
 })();
 
 (function() {

@@ -28,6 +28,11 @@
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+  // Fade-in only when site.js is running; if it never loads, show everything.
+  document.documentElement.classList.add("js-reveal");
+  setTimeout(function () { if (!window.revealReady) document.documentElement.classList.remove("js-reveal"); }, 3000);
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

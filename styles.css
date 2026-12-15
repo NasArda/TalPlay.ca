@@ -736,7 +736,8 @@
   footer a:hover { color: var(--gold) }
 
   /* ── Reveal animation ── */
-  .reveal {
+  /* Hidden only once the page has said its script will reveal it */
+  html.js-reveal .reveal {
     opacity: 0;
     transform: translateY(22px);
     transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
