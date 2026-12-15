@@ -1098,3 +1098,5 @@
     .map-node::before { top: 34px; left: 0; width: 22px; height: 1px }
     .map-node::after { display: none }
   }
+  a.insight-title { text-decoration: none }
+  a.insight-title:hover, a.insight-title:focus-visible { text-decoration: underline; text-underline-offset: 3px }

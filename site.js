@@ -205,3 +205,39 @@
     });
   });
 })();
+
+(function() {
+  // Recent writing and talks, read from Seaweed Economy. The section stays hidden unless items arrive.
+  var section = document.getElementById("insights");
+  var list = document.getElementById("feed-list");
+  if (!section || !list || !window.fetch) return;
+  var FEED = "https://www.seaweedeconomy.com/api/talplay-feed";
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function nice(iso) {
+    var p = String(iso).split("-");
+    return p.length === 3 ? Number(p[2]) + " " + months[Number(p[1]) - 1] + " " + p[0] : iso;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  fetch(FEED).then(function(r) { return r.ok ? r.json() : null; }).then(function(data) {
+    var items = data && Array.isArray(data.items) ? data.items : [];
+    items = items.filter(function(i) { return i && i.title && /^https:\/\//.test(i.url || ""); });
+    if (!items.length) return;
+    items.forEach(function(i) {
+      var art = el("article", "insight-item");
+      art.appendChild(el("div", "insight-type", i.type || "Note"));
+      var body = el("div");
+      var a = el("a", "insight-title", i.title);
+      a.href = i.url;
+      body.appendChild(a);
+      body.appendChild(el("p", "insight-desc", nice(i.date) + (i.line ? ". " + i.line : "")));
+      art.appendChild(body);
+      list.appendChild(art);
+    });
+    section.hidden = false;
+  }).catch(function() {});
+})();
