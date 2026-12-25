@@ -1098,3 +1098,4 @@
     .map-node::before { top: 34px; left: 0; width: 22px; height: 1px }
     .map-node::after { display: none }
   }
+  .contact-title { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.25; margin: 0 0 12px }
